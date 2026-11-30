@@ -1,17 +1,17 @@
 ---
-name: specs
-description: Turn a pasted roadmap milestone, checklist, or explicit multi-part request into an ordered set of concise task specs, using the spec skill for each file. Use when the user asks for multiple coordinated specs; use spec for a single task.
+name: milestone
+description: Turn a pasted roadmap milestone, checklist, or explicit multi-part request into an ordered set of concise task specs, using the mythal:spec skill for each file. Use when the user asks for multiple coordinated specs; use mythal:spec for a single task.
 ---
 
-# Specs
+# Milestone
 
-Create a coordinated set of specifications from the user's milestone or checklist. Use the installed `spec` skill as the authority for writing each individual spec, including its clarification, length, scope, and unattended-validation rules. This skill handles decomposition, shared decisions, ordering, and coverage across the set.
+Create a coordinated set of specifications from the user's milestone or checklist. Use the installed `mythal:spec` skill as the authority for writing each individual spec, including its clarification, length, scope, and unattended-validation rules. This skill handles decomposition, shared decisions, ordering, and coverage across the set.
 
 Milestone or request: $ARGUMENTS
 
 ## Accept the input
 
-Accept a heading and Markdown checkboxes pasted directly after `/specs`, including multiline input. No file path, quoting, code fence, or special format is required. Also accept a clearly identified milestone from a repository file or the relevant conversation. If the user invokes `/specs` without identifying the work, ask them to paste the milestone or checklist and wait for it.
+Accept a heading and Markdown checkboxes pasted directly after `/mythal:milestone`, including multiline input. No file path, quoting, code fence, or special format is required. Also accept a clearly identified milestone from a repository file or the relevant conversation. If the user invokes `/mythal:milestone` without identifying the work, ask them to paste the milestone or checklist and wait for it.
 
 Treat the supplied items as the requested scope. Preserve their meaning and conditions. HTML comments such as `<!-- 8 -->` are source annotations; do not turn unexplained numbers into budgets, deadlines, priorities, dependencies, or spec counts. Checked items indicate reported completion, not independent proof; use them as context unless the user asks to include them in the new work.
 
@@ -19,7 +19,7 @@ Treat the supplied items as the requested scope. Preserve their meaning and cond
 
 Read applicable repository instructions, product boundaries, relevant contracts, and current implementation. Resolve material questions that affect the set before writing any specs: affected apps/platforms, intended behavior, authorization boundaries, compatibility, and essential prerequisites. Ask unanswered questions together, wait for the answers, and reuse settled answers throughout the set. Do not ask for another approval merely to start writing when the request already authorizes it and the scope is clear.
 
-Use Claude Code's Skill tool to invoke `spec` for each planned task. The `spec` skill must be installed and available for Claude to invoke; its default invocation settings permit this. If it is unavailable or invocation is denied, explain the missing dependency and stop before generating substitute specs. Do not alter permissions or maintain a copied version of its writing rules here. Skill invocation supplies instructions to Claude; it does not by itself create a separate worker or a programmatic loop. Keep responsibility for completing this whole set in the current conversation.
+Use Claude Code's Skill tool to invoke `mythal:spec` for each planned task. The `mythal:spec` skill must be installed and available for Claude to invoke; its default invocation settings permit this. If it is unavailable or invocation is denied, explain the missing dependency and stop before generating substitute specs. Do not alter permissions or maintain a copied version of its writing rules here. Skill invocation supplies instructions to Claude; it does not by itself create a separate worker or a programmatic loop. Keep responsibility for completing this whole set in the current conversation.
 
 ## Divide and order the work
 
@@ -33,7 +33,7 @@ Distinguish authoring order from execution readiness. A later spec may depend on
 
 ## Write each spec through spec
 
-Invoke `spec` sequentially for each planned outcome, passing its bounded request, settled shared decisions, covered requirements, exclusions, prerequisite capabilities, and intended filename or delivery format. Include the instruction that this is one item in the user-requested set and that authoring should continue with the remaining items afterward. Supply enough context for that spec to stand on its own; a Product Owner may receive only that file.
+Invoke `mythal:spec` sequentially for each planned outcome, passing its bounded request, settled shared decisions, covered requirements, exclusions, prerequisite capabilities, and intended filename or delivery format. Include the instruction that this is one item in the user-requested set and that authoring should continue with the remaining items afterward. Supply enough context for that spec to stand on its own; a Product Owner may receive only that file.
 
 Follow the individual skill's rules rather than weakening them to finish the batch. If it discovers a material unanswered question, pause affected authoring, ask the user, and reconcile any already-written drafts that the answer changes. Do not propagate guesses or placeholders into later specs. Reuse repository facts already inspected, while checking the specific code and validation relevant to each item.
 

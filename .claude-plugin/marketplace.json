@@ -6,9 +6,9 @@
   },
   "plugins": [
     {
-      "name": "spec",
-      "source": "./plugins/spec",
-      "description": "Write concise task specs for a product owner, builder, and reviewer, one at a time or a whole milestone at once."
+      "name": "mythal",
+      "source": "./plugins/mythal",
+      "description": "Write task specs for a product owner, builder, and reviewer, one at a time or a whole milestone at once, and put them in a Mythal queue."
     }
   ]
 }

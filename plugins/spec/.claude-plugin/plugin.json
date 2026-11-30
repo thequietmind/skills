@@ -1,9 +1,0 @@
-{
-  "name": "spec",
-  "version": "1.0.0",
-  "description": "Write concise task specs for a product owner, builder, and reviewer, one at a time or a whole milestone at once.",
-  "author": {
-    "name": "thequietmind"
-  },
-  "repository": "https://github.com/thequietmind/skills"
-}
