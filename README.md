@@ -14,6 +14,7 @@ Two skills for writing task specs: short, readable statements of a piece of work
 
 /spec:specs
 ## Reporting
+
 - [ ] Show a burn rate chart on the project page
 - [ ] Export the task list as CSV
 ```
