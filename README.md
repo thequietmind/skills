@@ -6,7 +6,7 @@ Claude Code skills from thequietmind, installable as plugins from this repositor
 
 Skills for writing task specs and queueing them up for Mythal. A spec is a short, readable statement of a piece of work that a product owner can turn into a brief, a builder can implement, and a reviewer can check. It says what the outcome is, what's in and out of scope, how to tell it's done, and how to check it without a person watching. The spec skills work without Mythal, and writing a spec doesn't start the work.
 
-- **`/mythal:spec`** writes one spec. Describe the work after the command. It reads your project first, asks about anything it can't settle, and saves the spec in your project's spec folder, or in `specs/` if there isn't one.
+- **`/mythal:spec`** writes one spec. Describe the work after the command. It reads your project first, asks about anything it can't settle, and saves the spec where your project keeps its specs, or in a new `specs/` folder if it doesn't have any yet.
 - **`/mythal:milestone`** writes a set of specs from a milestone or checklist. Paste the milestone after the command. It splits the work into specs, puts them in order, and writes each one with `/mythal:spec`.
 - **`/mythal:queue`** makes a Mythal queue file from specs, in the order they need to run, or changes the specs in one. Name the specs after the command, or use it right after `/mythal:milestone`.
 
