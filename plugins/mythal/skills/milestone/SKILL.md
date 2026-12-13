@@ -43,6 +43,6 @@ After each invocation, inspect the actual resulting spec or inline output before
 
 Check that every requested checklist item is covered, no unrelated requirement was introduced, dependencies are explicit and acyclic, each spec has a usable starting state, and shared behavior is consistent. Apply the spec skill's unattended-validation and evidence rules to each file; shared boilerplate or an index does not replace essential constraints inside a spec.
 
-Return a compact index in the response with each filename, outcome, prerequisites, and the checklist items it covers. Identify any unresolved decision or prerequisite accurately instead of calling the entire set ready to run. Create an index file only when requested or required by an established project convention.
+Return a compact index in the response with each filename, outcome, prerequisites, and the checklist items it covers. Identify unresolved decisions and prerequisites. Keep incomplete drafts separate from runnable specs. For dependencies on earlier changes, identify the starting branch requirement so the queue can honor it. Create an index file only when requested or required by an established project convention.
 
 Author only the requested specs. Do not implement their features, execute tests, submit runs, start a queue, integrate results, or mark roadmap checkboxes complete. Creating a spec set grants no execution or integration authority. Stop when the complete requested set and its coverage summary are delivered.

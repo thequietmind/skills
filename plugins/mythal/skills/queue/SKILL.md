@@ -34,6 +34,8 @@ specs:
 
 Put each spec after the specs it depends on. Read the specs to find their prerequisites, and keep the user's order where nothing forces another. If two specs depend on each other, or a prerequisite isn't in the list or the project, say so and ask before writing the file.
 
+Check every listed spec for explicit draft status or unresolved blockers. If a spec is incomplete, ask how to resolve it before writing the queue. When a prerequisite exists only on a preceding run’s branch, verify that the effective `buildOnPrevious` is true. If the requested base is incompatible or unknown, explain the dependency and ask before changing it. Apply these checks to edits too.
+
 ## Name a new queue
 
 Name the file for the queue's name, in lowercase words joined by hyphens, with a `.yaml` extension. The queue's runs are named for it, so keep it short. If the project's queue files start with numbers, such as `0001-`, give the new one the next number at the same width. Use the name the user gives; otherwise name it for what the queue delivers, and say the name you chose.

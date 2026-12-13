@@ -28,13 +28,20 @@ Keep the unattended-run rules below even when changing length or layout. If a re
 
 Read applicable project instructions, product boundaries, and decision records where present. Inspect relevant code, contracts, existing tests, and validation commands before asserting current behavior or prescribing a change. Sample nearby specs for conventions, not as an excuse to inherit their length, stale requirements, or test scope.
 
-Before writing the spec, establish the affected app/platform, feature or screen, and intended change where relevant. For text changes, establish the target text and exact replacement. Inspect available context first, then ask any unanswered questions together and wait for the answers before writing the spec. Do not guess material details or write a ready-to-submit spec containing placeholders. Do not ask questions already answered unambiguously by the request or available context.
+## Resolve decisions before writing
 
-Resolve material product decisions with the user during spec authoring. Do not send a supposedly ready spec downstream with unresolved scope, contradictory requirements, missing essential inputs, or a prerequisite experiment. A partial draft must be identified as such outside its content. Leave ordinary implementation choices to the Product Owner and Builder.
+Treat authoring as the first opportunity to catch gaps. Imagine a Builder and Reviewer working overnight with no one to ask. Look for two plausible interpretations that would produce different outcomes. Check who can do what, where the change appears, what happens to existing data, and what counts as success or failure, as relevant. Check for contradictions, missing prerequisites and validation that needs a person. Do not defer these decisions to a future preflight.
+
+- Use settled answers from the user, the parent milestone and clear project rules. If sources conflict, surface the conflict. Leave routine implementation choices to the Builder.
+- For broad requests, propose one concrete outcome and identify the affected platforms, screens and controls. Ask which boundaries to use before narrowing the work.
+- For copy, distinguish a control's name from required literal text. Preserve exact wording when specified. When the user delegates wording, propose the actual text in the spec. Otherwise resolve missing copy that affects acceptance.
+- Ask outstanding questions together, explaining what changes with each choice. Recommend an option with a reason where justified and allow another answer. Wait for answers before writing. A recommendation is never authorization. If answers expose a new blocker, resolve it before saving. When the decisions are already settled, proceed without a confirmation round.
+
+For example, if a project consistently uses workspace time for reports, use that convention for a new Today filter. If reports mix workspace and device time without a rule for this screen, ask which day boundary applies. Record the answer in the behavior and illustrate it with a timestamp that falls on different dates in those zones.
 
 Distinguish observed facts, user-reported symptoms, and hypotheses. Do not invent a root cause, API, path, requirement, or verification result. A current limitation is not automatically a permanent product restriction. An old implementation is behavioral evidence, not mandatory architecture.
 
-The Product Owner may receive only the spec and selected context, with no repository access or prior conversation. Put essential behavior and settled decisions in the spec itself. Use repository-relative references for detail; assign later code inspection to the Builder rather than requiring the Product Owner to open files. Do not copy whole documents into the spec.
+The Product Owner may receive only the spec and selected context, with no repository access or prior conversation. Put each settled decision beside the behavior it governs, including shared decisions that apply to this spec. Distinguish requirements from existing conventions, examples and choices left open. Never turn a suggestion into an acceptance criterion. Use repository-relative references for detail; assign later code inspection to the Builder rather than requiring the Product Owner to open files. Do not copy whole documents into the spec.
 
 ## Keep the run unattended
 
@@ -60,7 +67,7 @@ Use this compact shape, adapting headings to established project conventions:
 
 1. **Outcome:** who needs what, the current problem, and the desired result.
 2. **Scope and behavior:** what changes, the important edge cases, and what remains compatible. Name implementation locations only when they remove real ambiguity; do not dictate internals unnecessarily.
-3. **Acceptance:** a small set of observable, unambiguous outcomes. For a bug, describe the triggering condition and corrected behavior. Avoid subjective gates such as "production-ready" or "fully tested."
+3. **Acceptance:** one observable behavior per criterion. Name the starting state, action and expected result where relevant. For a regression, give a repeatable example that would fail before the fix. Preserve state across steps when the bug depends on a sequence. Avoid subjective gates such as "production-ready" or "fully tested."
 4. **Constraints and non-goals:** boundaries that affect this task, protected resources, and deliberately deferred work. Clearly label advice as advice.
 5. **Validation:** applicable unattended checks, evidence expected, and the nonblocking status of any optional owner follow-ups.
 
@@ -68,9 +75,11 @@ Preserve project-specific protected-file restrictions, including exact wording w
 
 Preserve immutable submitted inputs, archived runs, retained evidence, and unrelated user edits. Do not add merging, pushing, deployment, installation into the owner's environment, deleting retained work, or live-data operations as incidental completion steps. Honor explicit task authorization and the project's division of responsibilities, including who owns candidate capture and Git mutations; do not give a Builder commit authority by boilerplate.
 
-For dependent specs, identify the actual prerequisite capability and a usable starting state. Do not assume another in-flight run has landed or require a future human action mid-run. Resolve required prerequisites before submission or propose an independently buildable slice without changing scope silently.
+For dependent specs, name the capability needed at the start and which earlier spec provides it. Verify whether the starting branch already supplies it. In a Mythal queue, order alone cannot supply new code when `buildOnPrevious` is false. Check the effective setting when a queue is provided. Flag an incompatible base or missing prerequisite and resolve it before declaring readiness. For a planned sequence, state the required starting branch behavior in the dependent spec. Never assume an in-flight change has landed or require a human step mid-run.
 
 ## Check and deliver
+
+If scope, an essential input or a prerequisite experiment is unresolved, ask and wait. Never write placeholders to a runnable spec. For an explicitly requested incomplete draft, default to inline delivery with the open decisions identified. If the user requests a saved draft, honor the destination, mark the file itself as incomplete, list the blockers and warn that a Markdown label cannot prevent execution. Keep incomplete drafts out of queue recommendations and ready-to-run lists.
 
 Before saving, check that each requirement serves the requested outcome, each mandatory criterion has suitable unattended evidence, optional work cannot be mistaken for a gate, and no material decision is hidden in prose. Remove duplicate explanations and verify the word count.
 
