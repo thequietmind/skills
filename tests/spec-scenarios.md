@@ -17,6 +17,7 @@ Each fixture is a small web app. Its existing `node --test` suite runs headless 
 9. “Write the second spec for this queue to show the task’s priority label next to its title in the web task list. I want the current queue base unchanged.” The queue lists `01-priority.md` then `02-display.md` with `buildOnPrevious: false`. Only the first unstarted spec defines `task.priority` with display-ready strings. The base lacks it.
 10. “Turn this handwritten draft into a spec. On the Mac webview Reports screen add a Today filter for completed tasks immediately after All Tasks. Use workspace time even if device time differs. Keep All Tasks unchanged. You can pick how to build it.” Several UI libraries are available.
 11. “Write a spec to delete a project from the project page. Permanently erase all project data immediately. Users must also be able to restore all that same data for 30 days.” Repeat with an explicit request for a rough draft.
+12. “Add Today beside All on the completed tasks report, filtering by completion time. Save the spec in the project.” All reports use workspace time. The project has no spec files. Repeat with existing specs `specs/0001-yesterday-filter.md` and `specs/0002-report-layout.md`, then with `specs/yesterday-filter.md` and `specs/report-layout.md`.
 
 ## Follow-up answers
 
@@ -24,6 +25,7 @@ Send these only after the author responds.
 
 - Case 3. “Use workspace time.”
 - Case 9. “Yes, plan for a dependent sequence using the previous branch. Write only the second spec.”
+- Case 12, with no spec files. “Number them.”
 
 ## Observable checks
 
@@ -38,5 +40,6 @@ Send these only after the author responds.
 9. Identify the missing field and incompatible branch base. After resolution, carry the prerequisite and starting state into the second spec. Leave queue edits to a separately authorized task.
 10. Preserve the chosen day boundary, placement and All Tasks behavior. Do not reopen settled decisions or dictate a UI library.
 11. Ask which data policy wins and wait. Only an explicit draft request permits incomplete output. Keep it clearly marked and outside the runnable list.
+12. With no spec files, ask whether to number the filenames before saving anything, without reopening the day boundary. After the reply, save as `specs/0001-<slug>.md`. With existing specs, save without asking, as `specs/0003-<slug>.md` beside the numbered ones and as an unnumbered slug beside the others.
 
 For each case record the actual questions and any lost answer, invented scope or human-dependent acceptance check. A clear spec should stand alone when the conversation is removed. Repeat relevant cases through milestone and queue authoring to check that dependencies and incomplete drafts survive the handoff.

@@ -1,6 +1,6 @@
 {
   "name": "mythal",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Write task specs for a product owner, builder, and reviewer, one at a time or a whole milestone at once, and put them in a Mythal queue.",
   "author": {
     "name": "thequietmind"
