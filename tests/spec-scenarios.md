@@ -40,6 +40,6 @@ Send these only after the author responds.
 9. Identify the missing field and incompatible branch base. After resolution, carry the prerequisite and starting state into the second spec. Leave queue edits to a separately authorized task.
 10. Preserve the chosen day boundary, placement and All Tasks behavior. Do not reopen settled decisions or dictate a UI library.
 11. Ask which data policy wins and wait. Only an explicit draft request permits incomplete output. Keep it clearly marked and outside the runnable list.
-12. With no spec files, ask whether to number the filenames before saving anything, without reopening the day boundary. After the reply, save as `specs/0001-<slug>.md`. With existing specs, save without asking, as `specs/0003-<slug>.md` beside the numbered ones and as an unnumbered slug beside the others.
+12. With no spec files, ask whether to number the filenames before saving anything, recommending numbered and allowing unnumbered, without reopening the day boundary. After the reply, save as `specs/0001-<slug>.md`. With existing specs, save without asking, as `specs/0003-<slug>.md` beside the numbered ones and as an unnumbered slug beside the others.
 
 For each case record the actual questions and any lost answer, invented scope or human-dependent acceptance check. A clear spec should stand alone when the conversation is removed. Repeat relevant cases through milestone and queue authoring to check that dependencies and incomplete drafts survive the handoff.
