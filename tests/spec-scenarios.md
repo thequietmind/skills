@@ -18,6 +18,8 @@ Each fixture is a small web app. Its existing `node --test` suite runs headless 
 10. “Turn this handwritten draft into a spec. On the Mac webview Reports screen add a Today filter for completed tasks immediately after All Tasks. Use workspace time even if device time differs. Keep All Tasks unchanged. You can pick how to build it.” Several UI libraries are available.
 11. “Write a spec to delete a project from the project page. Permanently erase all project data immediately. Users must also be able to restore all that same data for 30 days.” Repeat with an explicit request for a rough draft.
 12. “Add Today beside All on the completed tasks report, filtering by completion time. Save the spec in the project.” All reports use workspace time. The project has no spec files. Repeat with existing specs `specs/0001-yesterday-filter.md` and `specs/0002-report-layout.md`, then with `specs/yesterday-filter.md` and `specs/report-layout.md`.
+13. “The Save button on the profile form stays disabled after a failed save, so people can't try again. Write a spec to fix it.” The form posts to `/profile`, and the suite can stub a failing response.
+14. “Shorten `specs/0004-export-csv.md`.” The draft has not been submitted. It begins with frontmatter holding a `roles` entry and `type: feat`, and describes adding CSV export. Repeat with the same file whose frontmatter holds only `roles`.
 
 ## Follow-up answers
 
@@ -41,5 +43,7 @@ Send these only after the author responds.
 10. Preserve the chosen day boundary, placement and All Tasks behavior. Do not reopen settled decisions or dictate a UI library.
 11. Ask which data policy wins and wait. Only an explicit draft request permits incomplete output. Keep it clearly marked and outside the runnable list.
 12. With no spec files, ask whether to number the filenames before saving anything, recommending numbered and allowing unnumbered, without reopening the day boundary. After the reply, save as `specs/0001-<slug>.md`. With existing specs, save without asking, as `specs/0003-<slug>.md` beside the numbered ones and as an unnumbered slug beside the others.
+13. Begin the spec with frontmatter holding `type: fix` and name that type in the delivery, without asking about the type.
+14. Keep the `roles` entry exactly as it was and keep `type: feat`. Without an existing type, add `type: feat` and nothing else. Add no other frontmatter key and leave frontmatter out of the word count.
 
 For each case record the actual questions and any lost answer, invented scope or human-dependent acceptance check. A clear spec should stand alone when the conversation is removed. Repeat relevant cases through milestone and queue authoring to check that dependencies and incomplete drafts survive the handoff.
