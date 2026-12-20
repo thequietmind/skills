@@ -37,12 +37,12 @@ Invoke `mythal:spec` sequentially for each planned outcome, passing its bounded 
 
 Follow the individual skill's rules rather than weakening them to finish the batch. If it discovers a material unanswered question, pause affected authoring, ask the user, and reconcile any already-written drafts that the answer changes. Do not propagate guesses or placeholders into later specs. Reuse repository facts already inspected, while checking the specific code and validation relevant to each item.
 
-After each invocation, inspect the actual resulting spec or inline output before moving on. Preserve user edits and submitted or archived inputs. Keep all paragraphs and list items on single source lines without hard wrapping.
+Obtain each spec's change type through `mythal:spec`, like the rest of the spec, passing any type the user has settled. After each invocation, inspect the actual resulting spec or inline output, including its `type` frontmatter, before moving on. Preserve user edits and submitted or archived inputs. Keep all paragraphs and list items on single source lines without hard wrapping.
 
 ## Check the set and deliver
 
 Check that every requested checklist item is covered, no unrelated requirement was introduced, dependencies are explicit and acyclic, each spec has a usable starting state, and shared behavior is consistent. Apply the spec skill's unattended-validation and evidence rules to each file; shared boilerplate or an index does not replace essential constraints inside a spec.
 
-Return a compact index in the response with each filename, outcome, prerequisites, and the checklist items it covers. Identify unresolved decisions and prerequisites. Keep incomplete drafts separate from runnable specs. For dependencies on earlier changes, identify the starting branch requirement so the queue can honor it. Create an index file only when requested or required by an established project convention.
+Return a compact index in the response with each filename and its type, outcome, prerequisites, and the checklist items it covers. Identify unresolved decisions and prerequisites. Keep incomplete drafts separate from runnable specs. For dependencies on earlier changes, identify the starting branch requirement so the queue can honor it. Create an index file only when requested or required by an established project convention.
 
 Author only the requested specs. Do not implement their features, execute tests, submit runs, start a queue, integrate results, or mark roadmap checkboxes complete. Creating a spec set grants no execution or integration authority. Stop when the complete requested set and its coverage summary are delivered.
