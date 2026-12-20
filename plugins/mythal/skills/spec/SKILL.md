@@ -15,7 +15,7 @@ Use the request and relevant conversation. If neither identifies the work, ask w
 
 This section controls the normal output. The user can edit it for future specs or request a one-off change in ordinary language.
 
-- Length: aim for 300–600 words. Above 800 words, review for unnecessary detail. Preserve essential requirements even when they require more space; clarity and completeness take precedence over the target. Shorter is fine. Include required boilerplate in the word count.
+- Length: aim for 300–600 words. Above 800 words, review for unnecessary detail. Preserve essential requirements even when they require more space; clarity and completeness take precedence over the target. Shorter is fine. Include required boilerplate in the word count, but not the frontmatter.
 - Unit of work: one coherent outcome per spec. Propose a split when the scope contains independently deliverable outcomes, rather than solely to meet a word target. Do not silently discard scope or create a campaign the user did not request.
 - Include: problem and desired outcome, scope, observable acceptance criteria, relevant constraints, unattended validation, and explicit exclusions. Include failure behavior and compatibility only where relevant.
 - Exclude: implementation walkthroughs, exhaustive file lists, speculative hardening, unrelated refactors, transcript history, repeated requirements, and new test infrastructure without a demonstrated need.
@@ -35,7 +35,7 @@ Treat authoring as the first opportunity to catch gaps. Imagine a Builder and Re
 - Use settled answers from the user, the parent milestone and clear project rules. If sources conflict, surface the conflict. Leave routine implementation choices to the Builder.
 - For broad requests, propose one concrete outcome and identify the affected platforms, screens and controls. Ask which boundaries to use before narrowing the work.
 - For copy, distinguish a control's name from required literal text. Preserve exact wording when specified. When the user delegates wording, propose the actual text in the spec. Otherwise resolve missing copy that affects acceptance.
-- Ask outstanding questions together, explaining what changes with each choice. Recommend an option with a reason where justified and allow another answer. Wait for answers before writing. A recommendation is never authorization. If answers expose a new blocker, resolve it before saving. When the decisions are already settled, proceed without a confirmation round. The filename question for a project's first spec, described under Delivery, is one of these decisions.
+- Ask outstanding questions together, explaining what changes with each choice. Recommend an option with a reason where justified and allow another answer. Wait for answers before writing. A recommendation is never authorization. If answers expose a new blocker, resolve it before saving. When the decisions are already settled, proceed without a confirmation round. The filename question for a project's first spec, described under Delivery, is one of these decisions. So is a change type the request leaves unclear, described under Write the spec.
 
 For example, if a project consistently uses workspace time for reports, use that convention for a new Today filter. If reports mix workspace and device time without a rule for this screen, ask which day boundary applies. Record the answer in the behavior and illustrate it with a timestamp that falls on different dates in those zones.
 
@@ -63,7 +63,17 @@ Keep validation proportional: reuse existing tests and helpers, cover relevant n
 
 ## Write the spec
 
-Use this compact shape, adapting headings to established project conventions:
+Begin every spec, saved or inline, with YAML frontmatter that sets `type` to exactly one of these lowercase Conventional Commits values: `feat`, `fix`, `chore`, `docs`, `refactor`, `test`, `perf`, `build`, `ci`, or `style`. Write `type: feat` explicitly for feature work rather than omitting it. Mythal rejects any other value.
+
+```yaml
+---
+type: fix
+---
+```
+
+Infer the type from the spec's main outcome: `fix` for a bug, `feat` for new behavior, `docs` for documentation only, `refactor` for restructuring without a behavior change, `perf` for a performance improvement, `test` for adding or correcting tests only, `build` for the build system or dependencies, `ci` for CI configuration, `style` for formatting that leaves meaning unchanged, and `chore` for other maintenance that touches neither product behavior nor tests. Ask about the type only when the request leaves it unclear, together with the other outstanding questions, never as a separate round.
+
+After the frontmatter, use this compact shape, adapting headings to established project conventions:
 
 1. **Outcome:** who needs what, the current problem, and the desired result.
 2. **Scope and behavior:** what changes, the important edge cases, and what remains compatible. Name implementation locations only when they remove real ambiguity; do not dictate internals unnecessarily.
@@ -83,6 +93,6 @@ If scope, an essential input or a prerequisite experiment is unresolved, ask and
 
 Before saving, check that each requirement serves the requested outcome, each mandatory criterion has suitable unattended evidence, optional work cannot be mistaken for a gate, and no material decision is hidden in prose. Remove duplicate explanations and verify the word count.
 
-Follow existing numbering, or the choice made for a first spec, without overwriting another spec. Put sequence numbers only in filenames. Revise an existing draft only when requested; create a new revision for a submitted or archived spec. Use a blank line after headings and language-tagged code fences. For inline delivery, show the filename and wrap the spec in five-tilde `markdown` fences.
+Follow existing numbering, or the choice made for a first spec, without overwriting another spec. Put sequence numbers only in filenames. Revise an existing draft only when requested; create a new revision for a submitted or archived spec. When revising, keep the existing frontmatter exactly as it was, including keys such as `roles`, changing only `type`. Keep the existing `type` unless the revision changes the kind of work, and add `type` when it is missing. Never add any other key. Use a blank line after headings and language-tagged code fences. For inline delivery, show the filename and wrap the spec, including its frontmatter, in five-tilde `markdown` fences.
 
-Write only the requested spec files. Do not implement the feature, launch validation, submit a run, commit, or edit product/roadmap documents as part of spec authoring. Finish with the file path, word count, and any unresolved decision that prevents submission. Do not repeat the entire spec unless inline delivery was requested or required.
+Write only the requested spec files. Do not implement the feature, launch validation, submit a run, commit, or edit product/roadmap documents as part of spec authoring. Finish with the file path, word count, chosen type and any unresolved decision that prevents submission. Naming the type lets the user correct it. Do not repeat the entire spec unless inline delivery was requested or required.
